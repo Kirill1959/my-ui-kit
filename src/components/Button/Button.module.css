@@ -1,11 +1,41 @@
 .button {
-  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
   border-radius: var(--radius);
   cursor: pointer;
   font-weight: 600;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s, box-shadow 0.15s;
 }
-.primary { background: var(--color-primary); color: #fff; }
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary { background: var(--color-primary); color: var(--color-on-primary); }
+.primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+
 .secondary { background: var(--color-secondary); color: var(--color-text); }
+.secondary:hover:not(:disabled) { background: var(--color-secondary-hover); }
+
+.outline {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.outline:hover:not(:disabled) { background: var(--color-primary-soft); }
+
+.gradient { background: var(--gradient-accent); color: var(--color-on-primary); }
+.gradient:hover:not(:disabled) { opacity: 0.9; }
+
+.pill { border-radius: var(--radius-full); }
+
 .sm { padding: 6px 12px; font-size: 14px; }
 .md { padding: 10px 18px; font-size: 16px; }
 .lg { padding: 14px 24px; font-size: 18px; }

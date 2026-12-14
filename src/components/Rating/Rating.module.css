@@ -1,0 +1,37 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+}
+.stars { display: inline-flex; gap: 2px; }
+.star {
+  position: relative;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 0;
+}
+.button {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.empty { color: var(--color-secondary-hover); }
+.filled {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--color-primary);
+}
+.filled svg { width: 1em; height: 1em; }
+.empty svg, .filled svg { fill: currentColor; display: block; }
+
+.count {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}

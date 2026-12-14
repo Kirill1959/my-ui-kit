@@ -1,0 +1,42 @@
+.card {
+  display: flex;
+  overflow: hidden;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.vertical { flex-direction: column; }
+.horizontal { flex-direction: row; }
+
+.image {
+  display: block;
+  object-fit: cover;
+}
+.vertical .image { width: 100%; aspect-ratio: 16 / 10; }
+.horizontal .image { width: 260px; flex-shrink: 0; }
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  padding: 16px;
+}
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+@media (max-width: 560px) {
+  .horizontal { flex-direction: column; }
+  .horizontal .image { width: 100%; aspect-ratio: 16 / 10; }
+}

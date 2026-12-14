@@ -11,15 +11,22 @@
 .input {
   padding: 10px 14px;
   font-size: 16px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius);
   outline: none;
+  background: var(--color-surface);
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
-
 .input:focus {
   border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
 }
-.hasError {
+.input:disabled {
+  background: var(--color-secondary);
+  cursor: not-allowed;
+}
+.hasError,
+.hasError:focus {
   border-color: var(--color-error);
 }
 .error {

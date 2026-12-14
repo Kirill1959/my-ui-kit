@@ -20,16 +20,26 @@ npm run dev
 
 ## Компоненты
 
-- **Button**: варианты `primary` и `secondary`, размеры `sm`, `md`, `lg`
-- **Input**: поле ввода с подписью (`label`) и сообщением об ошибке (`error`)
+- **Button**: варианты `primary`, `secondary`, `outline`, `gradient`; размеры `sm`, `md`, `lg`; `pill` для круглых краёв; состояния hover / focus / disabled
+- **Input**: поле ввода с подписью (`label`) и сообщением об ошибке (`error`), доступность (`aria-invalid`, `aria-describedby`)
+- **Badge**: маленькая метка, варианты `neutral`, `primary`, `success`, `danger`
+- **Chip**: выбираемый тег (`selected`, `onClick`) — для интересов и фильтров
+- **Rating**: звёзды, дробные значения (`3.5`), счётчик оценок `count`; с `onChange` становится кликабельным
+- **Pagination**: `page`, `total`, `onChange`, троеточия считаются автоматически
+- **Card**: карточка с картинкой, заголовком, содержимым и `footer`; `direction`: `vertical` или `horizontal`
 
 ## Структура проекта
 
 ```
 src/
   components/
+    Badge/
     Button/
+    Card/
+    Chip/
     Input/
+    Pagination/
+    Rating/
   styles/
     tokens.css    # цвета, радиусы (CSS-переменные)
     global.css    # общие стили страницы
