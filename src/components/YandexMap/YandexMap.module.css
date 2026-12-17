@@ -1,0 +1,33 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-secondary);
+  border-radius: var(--radius-lg);
+}
+.container {
+  width: 100%;
+  height: 100%;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--color-text-muted);
+  background: var(--color-secondary);
+}
+
+/* Маркер: центр кружка находится ровно в точке координат */
+.pin {
+  width: 22px;
+  height: 22px;
+  background: var(--gradient-accent);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}

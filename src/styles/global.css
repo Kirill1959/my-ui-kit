@@ -9,3 +9,6 @@ button,
 input {
   font-family: inherit;
 }
+body:has(dialog[open]) {
+  overflow: hidden;
+}

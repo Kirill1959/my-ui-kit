@@ -1,7 +1,7 @@
-export { Badge } from './Badge';
 export { Button } from './Button';
-export { Card } from './Card';
-export { Chip } from './Chip';
+export { Form } from './Form';
 export { Input } from './Input';
+export { Modal } from './Modal';
 export { Pagination } from './Pagination';
-export { Rating } from './Rating';
+export { YandexMap } from './YandexMap';
+export type { MapMarker } from './YandexMap';
