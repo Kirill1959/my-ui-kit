@@ -1,132 +1,112 @@
 # UI Kit
 
-<<<<<<< HEAD
-Набор переиспользуемых компонентов на **React + TypeScript + Vite + CSS Modules**.
-=======
-Набор переиспользуемых компонентов на **React + TypeScript + Vite + CSS Modules**
-и «обвязка» для типового учебного проекта: роутинг, стор, запросы к API, карта.
->>>>>>> 08b10bf (Add Form, Modal, routing, useFetch, Yandex map)
-Все цвета, скругления и тени берутся из общих переменных (`src/styles/tokens.css`),
-поэтому внешний вид всего кита можно поменять в одном месте.
+**UI Kit** — набор переиспользуемых UI-компонентов на React и TypeScript с демонстрационным приложением. Проект создан с использованием Vite и CSS Modules.
 
-## Стек
+Помимо компонентов, проект включает маршрутизацию, получение данных из внешнего API, пагинацию и интеграцию с Яндекс Картами.
 
-<<<<<<< HEAD
-- React 19
-- TypeScript
-- Vite
-- CSS Modules
-=======
-- React 19, TypeScript, Vite, CSS Modules
-- react-router-dom — роутинг
-- Яндекс Карты JS API v3 — карта
->>>>>>> 08b10bf (Add Form, Modal, routing, useFetch, Yandex map)
+## Технологии
 
-## Запуск
+- **React 19** — создание пользовательского интерфейса.
+- **TypeScript** — типизация JavaScript.
+- **Vite** — сборка и запуск проекта.
+- **CSS Modules** — стилизация компонентов.
+- **React Router DOM** — маршрутизация между страницами.
+- **Яндекс Карты JavaScript API 3.0** — отображение интерактивной карты.
+- **JSONPlaceholder** — получение тестовых данных для страницы постов.
 
-Нужны только [Node.js](https://nodejs.org) (версия LTS) и [Git](https://git-scm.com).
-Остальные зависимости установятся командой `npm install`.
+## Установка и запуск
+
+Для работы проекта необходимы Node.js (рекомендуется LTS) и Git.
+
+Клонирование репозитория:
 
 ```bash
 git clone https://github.com/Kirill1959/my-ui-kit.git
 cd my-ui-kit
+```
+
+Установка зависимостей:
+
+```bash
 npm install
+```
+
+Запуск проекта:
+
+```bash
 npm run dev
 ```
 
-После запуска открой адрес из терминала (по умолчанию `http://127.0.0.1:5173/`).
-Там демо-страница со всеми компонентами.
+После запуска открой адрес, указанный в терминале.
 
-> **Windows + PowerShell:** если `npm` не запускается, используй `npm.cmd`
-> (`npm.cmd install`, `npm.cmd run dev`).
+Для корректной работы Яндекс Карт в текущей конфигурации используй:
 
-### Другие команды
+`http://localhost:5173/`
 
-| Команда | Что делает |
-| --- | --- |
-| `npm run dev` | запуск в режиме разработки |
-| `npm run build` | проверка типов и сборка в папку `dist` |
-| `npm run lint` | проверка кода линтером |
-| `npm run preview` | предпросмотр собранной версии |
+### Windows PowerShell
 
-> **Windows + PowerShell:** если `npm` не запускается, используй `npm.cmd`
-> (`npm.cmd install`, `npm.cmd run dev`).
+Если команда `npm` не запускается, используй `npm.cmd`:
 
-| Команда | Что делает |
-| --- | --- |
-| `npm run dev` | запуск в режиме разработки |
-| `npm run build` | проверка типов и сборка в папку `dist` |
-| `npm run lint` | проверка кода линтером |
-| `npm run preview` | предпросмотр собранной версии |
-
-## Страницы демо
-
-| Адрес | Что показывает |
-| --- | --- |
-| `/` | компоненты: Button, Input, Form, Pagination, Modal |
-| `/posts` | список из API с пагинацией (`/posts?page=2`) |
-| `/posts/:id` | страница одного элемента (параметр маршрута) |
-| `/map` | Яндекс Карта: выбор места меняет широту и долготу |
-| любой другой | страница 404 |
-
-## Компоненты
-
-| Компонент | Что делает | Основные пропсы |
-| --- | --- | --- |
-| **Button** | Кнопка | `variant`: `primary`, `secondary`, `outline`, `gradient`; `size`: `sm`, `md`, `lg`; `pill` |
-| **Input** | Поле ввода с подписью и ошибкой | `label`, `error` |
-<<<<<<< HEAD
-| **Badge** | Маленькая метка | `variant`: `neutral`, `primary`, `success`, `danger` |
-| **Chip** | Выбираемый тег для фильтров и интересов | `selected`, `onClick` |
-| **Rating** | Звёзды рейтинга, в том числе дробные (`3.5`) | `value`, `max`, `count`, `onChange` |
-| **Pagination** | Переключатель страниц, многоточия считаются сами | `page`, `total`, `onChange`, `siblingCount`, `boundaryCount` |
-| **Card** | Карточка с картинкой, заголовком, содержимым и нижней частью | `title`, `image`, `imageAlt`, `direction`: `vertical` / `horizontal`, `footer` |
-
-Все компоненты поддерживают hover, фокус с клавиатурой (`:focus-visible`) и `disabled`,
-а также принимают обычные HTML-атрибуты и `className`.
-
-### Пример
-
-```tsx
-import { useState } from 'react';
-import { Button, Card, Chip, Rating, Pagination } from './components';
-
-export function Example() {
-  const [page, setPage] = useState(1);
-  const [active, setActive] = useState(false);
-
-  return (
-    <>
-      <Chip selected={active} onClick={() => setActive(!active)}>Кофе</Chip>
-
-      <Card
-        title="Кофейня «Зерно»"
-        image="/photo.jpg"
-        imageAlt="Кофейня"
-        footer={<Button variant="outline" size="sm" pill>Подробнее</Button>}
-      >
-        <Rating value={4.5} count={23} />
-      </Card>
-
-      <Pagination page={page} total={27} onChange={setPage} />
-    </>
-  );
-}
+```powershell
+npm.cmd install
+npm.cmd run dev
 ```
 
-## Токены (`src/styles/tokens.css`)
+## Команды проекта
 
-Основные CSS-переменные:
-=======
-| **Form** | Форма: сама делает `preventDefault` и отдаёт значения полей | `onSubmit(values)` — объект `{ name: value }` по атрибутам `name` |
-| **Modal** | Модальное окно (нативный `<dialog>`), закрывается по Esc, фону и крестику | `open`, `onClose`, `title`, `footer` |
-| **Pagination** | Переключатель страниц, многоточия считаются сами | `page`, `total`, `onChange`, `siblingCount`, `boundaryCount` |
-| **YandexMap** | Яндекс Карта с маркерами | `lat`, `lon`, `zoom`, `markers`, `height` |
+| Команда | Описание |
+|---|---|
+| `npm run dev` | Запуск проекта в режиме разработки |
+| `npm run build` | Проверка TypeScript и сборка проекта |
+| `npm run lint` | Проверка кода с помощью ESLint |
+| `npm run preview` | Предпросмотр собранного проекта |
 
-Все компоненты поддерживают hover, фокус с клавиатуры (`:focus-visible`) и `disabled`,
-а также принимают обычные HTML-атрибуты и `className`.
+## Страницы приложения
 
-### Форма (Input + Button)
+| Маршрут | Описание |
+|---|---|
+| `/` | Главная страница с демонстрацией UI-компонентов |
+| `/posts` | Список публикаций из JSONPlaceholder |
+| `/posts?page=2` | Переход на вторую страницу списка публикаций |
+| `/posts/:id` | Подробная информация об отдельной публикации |
+| `/map` | Интерактивная Яндекс Карта с маркерами |
+| Любой неизвестный адрес | Страница 404 |
+
+## UI-компоненты
+
+Все компоненты находятся в папке `src/components/`.
+
+В проекте реализовано шесть переиспользуемых компонентов:
+
+| Компонент | Описание | Основные свойства |
+|---|---|---|
+| **Button** | Кнопка с несколькими вариантами оформления и размерами | `variant`, `size`, `pill` |
+| **Input** | Поле ввода с подписью и отображением ошибки | `label`, `error`, `name`, `type` |
+| **Form** | Форма с обработкой отправки и сбором значений полей | `onSubmit(values)` |
+| **Modal** | Модальное окно на основе HTML `<dialog>` | `open`, `onClose`, `title`, `footer` |
+| **Pagination** | Компонент постраничной навигации | `page`, `total`, `onChange`, `siblingCount`, `boundaryCount` |
+| **YandexMap** | Интерактивная карта Яндекса с маркерами | `lat`, `lon`, `zoom`, `markers`, `height` |
+
+### Button
+
+Кнопка поддерживает несколько вариантов оформления:
+
+- `primary`
+- `secondary`
+- `outline`
+- `gradient`
+
+Также доступны размеры `sm`, `md`, `lg` и свойство `pill` для скруглённой формы.
+
+### Input
+
+Поле ввода поддерживает подпись, сообщение об ошибке и стандартные атрибуты HTML.
+
+### Form
+
+Компонент Form обрабатывает отправку формы и передаёт значения полей в обработчик `onSubmit`.
+
+Пример использования:
 
 ```tsx
 <Form onSubmit={(values) => console.log(values)}>
@@ -136,166 +116,222 @@ export function Example() {
 </Form>
 ```
 
-У каждого `Input` должен быть атрибут `name` — по нему значения попадают в `values`.
+Значения полей собираются по атрибуту `name`.
 
-### Модальное окно
+### Modal
+
+Модальное окно поддерживает открытие и закрытие, в том числе клавишей Esc, кликом по фону и кнопкой закрытия.
+
+Пример использования:
 
 ```tsx
 const [open, setOpen] = useState(false);
 
-<Button onClick={() => setOpen(true)}>Открыть</Button>
-<Modal open={open} onClose={() => setOpen(false)} title="Заголовок"
-       footer={<Button onClick={() => setOpen(false)}>Ок</Button>}>
-  Текст окна
+<Button onClick={() => setOpen(true)}>
+  Открыть модальное окно
+</Button>
+
+<Modal
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Заголовок"
+>
+  Содержимое модального окна
 </Modal>
 ```
 
-## Роутинг (react-router-dom)
+### Pagination
 
-`BrowserRouter` подключён в `src/main.tsx`, маршруты описаны в `src/App.tsx`:
+Компонент Pagination используется для переключения страниц. Количество страниц и отображение многоточий рассчитываются автоматически.
 
-```tsx
-<Routes>
-  <Route element={<Layout />}>              {/* общая шапка + <Outlet /> */}
-    <Route index element={<HomePage />} />
-    <Route path="posts/:id" element={<PostDetailsPage />} />
-    <Route path="*" element={<NotFoundPage />} />
-  </Route>
-</Routes>
+### YandexMap
+
+Компонент YandexMap отображает интерактивную карту Яндекса, поддерживает настройку центра, масштаба и маркеров.
+
+## Маршрутизация
+
+Для навигации между страницами используется библиотека `react-router-dom`.
+
+`BrowserRouter` подключён в `src/main.tsx`, а маршруты описаны в `src/App.tsx`.
+
+Используются следующие возможности:
+
+- `NavLink` — навигация между страницами с выделением активной ссылки.
+- `useNavigate` — программный переход между страницами.
+- `useParams` — получение параметров маршрута.
+- `useSearchParams` — чтение и изменение query-параметров, например `?page=2`.
+
+## Работа с API
+
+Для получения данных используется собственный хук `useFetch`, расположенный в `src/hooks/useFetch.ts`.
+
+Хук выполняет GET-запросы, обрабатывает состояния загрузки и ошибки, а также возвращает полученные данные.
+
+Страница `/posts` получает публикации из сервиса JSONPlaceholder.
+
+Адрес API и типы данных вынесены в `src/api/posts.ts`.
+
+Данные отображаются с помощью карточек публикаций и постраничной навигации.
+
+## Яндекс Карты
+
+Для отображения интерактивной карты используется **Яндекс Карты JavaScript API 3.0**.
+
+На странице `/map` отображается карта Москвы с маркерами достопримечательностей:
+
+- Красная площадь.
+- Парк Горького.
+- Сокольники.
+
+При выборе места карта перемещается к соответствующему маркеру.
+
+### Получение API-ключа
+
+1. Открой [кабинет разработчика Яндекса](https://developer.tech.yandex.ru/).
+2. Войди в аккаунт Яндекса.
+3. Подключи продукт «JavaScript API и HTTP Геокодер».
+4. Получи API-ключ.
+5. Настрой ограничение по HTTP Referer. Для локальной разработки укажи `localhost`.
+6. Дождись активации ключа и применения ограничений.
+
+### Подключение API-ключа
+
+В корне проекта, рядом с `package.json`, создай файл `.env.local`.
+
+Добавь в него строку:
+
+```ini
+VITE_YANDEX_MAPS_KEY=твой_api_ключ
 ```
 
-- переход по ссылке: `<NavLink to="/posts">` (подсвечивает активную ссылку)
-- переход из кода: `const navigate = useNavigate(); navigate('/posts/5')`
-- параметр из адреса: `const { id } = useParams()`
-- query-параметры (`?page=2`): `const [params, setParams] = useSearchParams()`
+Вместо `твой_api_ключ` укажи полученный ключ Яндекса.
 
-## Запросы к API
+После создания или изменения `.env.local` необходимо перезапустить сервер разработки:
 
-Хук `src/hooks/useFetch.ts` делает GET-запрос в `useEffect` и отменяет его при смене адреса:
-
-```tsx
-const { data, loading, error } = useFetch<Post[]>(`${API_URL}/posts?_page=${page}&_limit=6`);
+```powershell
+Ctrl + C
+npm.cmd run dev
 ```
 
-На экзамене достаточно поменять `API_URL` и тип данных в `src/api/posts.ts`.
+**Важно:**
 
-## Карта (Яндекс Карты JS API v3)
+- Файл `.env.local` не нужно публиковать в GitHub.
+- Не размещай API-ключ в открытом репозитории.
+- При изменении ключа обязательно перезапускай Vite.
+- Для текущей настройки ограничения HTTP Referer открывай проект через `localhost`, а не `127.0.0.1`.
 
-1. Открой [Кабинет разработчика](https://developer.tech.yandex.ru/) и войди в аккаунт Яндекса.
-2. Выбери сервис «JavaScript API и HTTP Геокодер» и заполни короткую анкету (цель — учебный проект).
-   Ключ создаётся автоматически после подключения сервиса.
-3. Дождись активации ключа (иногда она мгновенная, иногда занимает время — срок придёт на почту).
-4. Создай файл `.env.local` в корне проекта (он не попадает в git):
-   ```
-   VITE_YANDEX_MAPS_KEY=твой_ключ
-   ```
-5. Перезапусти `npm run dev` (после правки `.env.local` это обязательно).
+### Реализация карты
 
-Необязательно: в настройках ключа можно ограничить домены (поле «Ограничение по HTTP Referer»).
-Домены пишутся без протокола и порта, по одному в строке, например `localhost`.
-Ограничения вступают в силу через 15 минут. Для учебного проекта это делать не нужно.
+Компонент карты расположен в `src/components/YandexMap/`.
 
-```tsx
-<YandexMap lat={55.7535} lon={37.6212} zoom={14}
-           markers={[{ id: 1, lat: 55.7535, lon: 37.6212, label: 'Красная площадь' }]} />
-```
+В папке находятся:
 
-Как это работает (`src/components/YandexMap`): в `useEffect` скрипт API добавляется в DOM,
-после `await ymaps3.ready` создаётся `new YMap(контейнер, { location: { center, zoom } })`,
-добавляются слои и маркеры. При уходе со страницы карта уничтожается (`destroy`).
+- `YandexMap.tsx` — React-компонент карты.
+- `YandexMap.module.css` — стили карты.
+- `loadYandexMaps.ts` — загрузка JavaScript API Яндекса.
+- `index.ts` — экспорт компонента.
 
-> В API v3 координаты передаются как **[долгота, широта]**. Компонент принимает
-> `lat` и `lon` отдельно и сам переставляет их в нужный порядок.
+Карта создаётся после загрузки API и готовности `ymaps3.ready`. При размонтировании компонента карта уничтожается.
 
-## Токены (`src/styles/tokens.css`)
->>>>>>> 08b10bf (Add Form, Modal, routing, useFetch, Yandex map)
+В Яндекс Картах API 3.0 координаты передаются в порядке `[долгота, широта]`. Компонент принимает широту и долготу отдельно и самостоятельно преобразует их в нужный формат.
 
-- цвета: `--color-primary`, `--color-secondary`, `--color-text`, `--color-text-muted`,
-  `--color-border`, `--color-error`, `--color-success`, `--color-surface`, `--color-bg`
-- градиент: `--gradient-accent`
-- скругления: `--radius`, `--radius-lg`, `--radius-full`
-- тень и фокус: `--shadow-card`, `--focus-ring`
-<<<<<<< HEAD
+## Стили и дизайн-токены
 
-Чтобы сменить тему, достаточно поправить значения в этом файле.
-=======
->>>>>>> 08b10bf (Add Form, Modal, routing, useFetch, Yandex map)
+Общие CSS-переменные проекта находятся в `src/styles/tokens.css`.
+
+Они используются для централизованного управления внешним видом компонентов.
+
+Основные группы переменных:
+
+- Цвета интерфейса.
+- Градиенты.
+- Скругления углов.
+- Тени.
+- Стили фокуса.
+
+Общие стили страницы находятся в `src/styles/global.css`.
+
+Для каждого компонента используются отдельные CSS Modules, что позволяет изолировать стили и избежать конфликтов между компонентами.
 
 ## Структура проекта
 
+```text
+my-ui-kit/
+│
+├── public/                         # статические файлы проекта
+│
+├── src/
+│   │
+│   ├── api/
+│   │   └── posts.ts                # адрес API и типы данных публикаций
+│   │
+│   ├── components/                 # переиспользуемые UI-компоненты
+│   │   ├── Button/                 # кнопка с вариантами оформления
+│   │   ├── Form/                   # форма с обработкой отправки
+│   │   ├── Input/                  # поле ввода
+│   │   ├── Modal/                  # модальное окно
+│   │   ├── Pagination/             # постраничная навигация
+│   │   ├── YandexMap/              # Яндекс Карта и загрузка API
+│   │   └── index.ts                # общий экспорт всех компонентов
+│   │
+│   ├── hooks/
+│   │   └── useFetch.ts             # пользовательский хук для GET-запросов
+│   │
+│   ├── layout/
+│   │   ├── Layout.tsx              # общий макет приложения и навигация
+│   │   └── Layout.module.css       # стили общего макета
+│   │
+│   ├── pages/                      # страницы приложения
+│   │   ├── HomePage.tsx            # главная страница с компонентами
+│   │   ├── PostsPage.tsx           # список публикаций с пагинацией
+│   │   ├── PostCard.tsx            # карточка публикации
+│   │   ├── PostDetailsPage.tsx     # подробная страница публикации
+│   │   ├── MapPage.tsx             # страница с Яндекс Картой
+│   │   ├── NotFoundPage.tsx        # страница 404
+│   │   └── pages.module.css        # стили страниц
+│   │
+│   ├── styles/
+│   │   ├── tokens.css              # цвета, радиусы и тени (CSS-переменные)
+│   │   └── global.css              # глобальные стили приложения
+│   │
+│   ├── types/
+│   │   └── globals.d.ts            # глобальные типы TypeScript, API и env
+│   │
+│   ├── App.tsx                     # настройка маршрутов приложения
+│   └── main.tsx                    # точка входа приложения, подключение React
+│
+├── .env.example                    # пример переменных окружения без секретов
+├── .gitignore                      # файлы и папки, исключённые из Git
+├── index.html                      # HTML-шаблон приложения
+├── package.json                    # зависимости и команды проекта
+├── package-lock.json               # зафиксированные версии зависимостей
+├── README.md                       # документация проекта
+├── tsconfig.json                   # настройки TypeScript
+└── vite.config.ts                  # настройки Vite
 ```
-src/
-<<<<<<< HEAD
-  components/
-    Badge/
-    Button/
-    Card/
-    Chip/
-    Input/
-    Pagination/
-    Rating/
-    index.ts        # общий экспорт всех компонентов
-  styles/
-    tokens.css      # цвета, радиусы, тени (CSS-переменные)
-    global.css      # общие стили страницы
-  App.tsx           # демо-страница со всеми компонентами
-=======
-  api/            # адрес API и типы данных
-  components/     # компоненты кита (Button, Input, Form, Pagination, Modal, YandexMap)
-    index.ts      # общий экспорт
-  hooks/          # useFetch
-  layout/         # общая шапка с навигацией
-  pages/          # страницы демо
-  styles/         # tokens.css, global.css
-  types/          # типы для ymaps3 и env
-  App.tsx         # маршруты
->>>>>>> 08b10bf (Add Form, Modal, routing, useFetch, Yandex map)
-  main.tsx
+
+## Добавление нового компонента
+
+Чтобы добавить новый компонент:
+
+1. Создать отдельную папку в `src/components/`.
+2. Добавить файл компонента `.tsx`.
+3. Добавить файл стилей `.module.css`, если он необходим.
+4. Создать `index.ts` для экспорта компонента.
+5. Добавить экспорт в общий файл `src/components/index.ts`.
+6. Добавить демонстрацию компонента на главную страницу `src/pages/HomePage.tsx`.
+
+## Проверка перед сдачей проекта
+
+Перед отправкой проекта рекомендуется выполнить:
+
+```powershell
+npm.cmd run build
+npm.cmd run lint
 ```
 
-## Как использовать кит в другом проекте
+Обе команды должны завершиться без ошибок.
 
-1. Создай проект: `npm create vite@latest my-app -- --template react-ts`
-<<<<<<< HEAD
-2. Скопируй папки `src/components` и `src/styles` в `src/` нового проекта.
-3. В `main.tsx` подключи стили:
-=======
-2. Скопируй в `src/` папки `components` и `styles` (и при необходимости `hooks`, `types`).
-3. Установи роутер: `npm install react-router-dom`
-4. В `main.tsx` подключи стили:
->>>>>>> 08b10bf (Add Form, Modal, routing, useFetch, Yandex map)
-   ```tsx
-   import './styles/tokens.css'
-   import './styles/global.css'
-   ```
-<<<<<<< HEAD
-4. Импортируй компоненты: `import { Button, Card } from './components'`
+---
 
-CSS Modules работают в Vite из коробки, дополнительные пакеты не нужны.
-=======
-5. Импортируй компоненты: `import { Button, Modal } from './components'`
->>>>>>> 08b10bf (Add Form, Modal, routing, useFetch, Yandex map)
-
-## Как добавить новый компонент
-
-1. Создать папку `src/components/ИмяКомпонента/`
-2. Добавить `ИмяКомпонента.tsx`, `ИмяКомпонента.module.css` и `index.ts`
-3. Экспортировать компонент в `src/components/index.ts`
-<<<<<<< HEAD
-4. Показать компонент в `App.tsx`
-=======
-4. Показать компонент на странице `src/pages/HomePage.tsx`
->>>>>>> 08b10bf (Add Form, Modal, routing, useFetch, Yandex map)
-
-## Планы
-
-- Checkbox / Switch
-- Select
-<<<<<<< HEAD
-- Modal
-- Tabs
-- SearchInput
-=======
-- Tabs
-- Badge, Chip, Rating, Card
->>>>>>> 08b10bf (Add Form, Modal, routing, useFetch, Yandex map)
+**GitHub:** https://github.com/Kirill1959/my-ui-kit
