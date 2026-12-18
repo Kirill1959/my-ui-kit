@@ -1,6 +1,8 @@
 .nav {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 6px;
 }
 .item {
@@ -30,9 +32,4 @@
   font-weight: 700;
   border-color: var(--color-primary);
   cursor: default;
-}
-.ellipsis {
-  min-width: 24px;
-  text-align: center;
-  color: var(--color-text-muted);
 }

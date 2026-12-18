@@ -56,8 +56,7 @@ export default function HomePage() {
 
       <section className={styles.section}>
         <h2>Pagination</h2>
-        <Pagination page={page} total={27} onChange={setPage} />
-        <Pagination page={2} total={5} onChange={() => {}} />
+        <Pagination page={page} total={10} onChange={setPage} />
       </section>
 
       <section className={styles.section}>

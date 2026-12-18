@@ -18,7 +18,8 @@ type YandexMapProps = {
   zoom?: number;
   /** Маркеры. Передавай стабильный массив (константа или useMemo) */
   markers?: MapMarker[];
-  height?: number | string;
+  /** Высота карты: sm — 300px, md — 400px, lg — 500px */
+  size?: 'sm' | 'md' | 'lg';
   /** Ключ API. По умолчанию берётся из VITE_YANDEX_MAPS_KEY */
   apiKey?: string;
 };
@@ -30,7 +31,7 @@ export function YandexMap({
   lon,
   zoom = 12,
   markers = NO_MARKERS,
-  height = 400,
+  size = 'md',
   apiKey = import.meta.env.VITE_YANDEX_MAPS_KEY,
 }: YandexMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -104,7 +105,7 @@ export function YandexMap({
   }
 
   return (
-    <div className={styles.wrapper} style={{ height }}>
+    <div className={`${styles.wrapper} ${styles[size]}`}>
       <div ref={containerRef} className={styles.container} />
       {message && <div className={styles.overlay}>{message}</div>}
     </div>

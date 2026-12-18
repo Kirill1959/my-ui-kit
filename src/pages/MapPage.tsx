@@ -30,7 +30,7 @@ export default function MapPage() {
         ))}
       </div>
 
-      <YandexMap lat={active.lat} lon={active.lon} zoom={14} markers={PLACES} height={460} />
+      <YandexMap lat={active.lat} lon={active.lon} zoom={14} markers={PLACES} size="lg" />
 
       <p className={styles.meta}>
         Широта: {active.lat}, долгота: {active.lon}
